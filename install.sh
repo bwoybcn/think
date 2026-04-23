@@ -13,6 +13,7 @@ mkdir -p "$SKILLS_DIR"
 # List of all skills to install
 SKILLS=(
   think
+  report
   feynman
   systems-thinking
   munger

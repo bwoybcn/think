@@ -8,6 +8,7 @@ echo "Removing Think skills from $SKILLS_DIR..."
 
 SKILLS=(
   think
+  report
   munger
   kahneman
   klein

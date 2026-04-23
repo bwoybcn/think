@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp /c/Users/gdellis/.claude/skills/report/SKILL.md skills/report/SKILL.md)",
+      "Bash(mkdir -p skills/report)"
+    ]
+  }
+}

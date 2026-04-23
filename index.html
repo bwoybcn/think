@@ -223,6 +223,7 @@
     <a class="nav-link" href="#design">Design</a>
     <a class="nav-link" href="#test">Test</a>
     <a class="nav-link" href="#communicate">Communicate</a>
+    <a class="nav-link" href="#reports">Reports</a>
     <a class="nav-link" href="#install">Install</a>
   </div>
 </nav>
@@ -234,8 +235,9 @@
     Structured thinking skills for Claude Code. Fifteen frameworks modelled on the world's sharpest thinkers — each one a thinking partner you can invoke by name.
   </p>
   <div class="hero-stats">
-    <div class="hero-stat"><span class="num">15</span><span class="label">Skills</span></div>
+    <div class="hero-stat"><span class="num">16</span><span class="label">Skills</span></div>
     <div class="hero-stat"><span class="num">6</span><span class="label">Thinking Modes</span></div>
+    <div class="hero-stat"><span class="num">5</span><span class="label">Report Templates</span></div>
     <div class="hero-stat"><span class="num">14</span><span class="label">Thinkers</span></div>
   </div>
 </section>
@@ -909,6 +911,82 @@
         <div class="seq-flow">
           <span class="seq-step">/feynman</span><span class="seq-arrow">→</span>
           <span class="seq-step">/williams-style</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports">
+  <div class="container">
+    <div class="section-header">
+      <h2>Report Templates</h2>
+      <p>Pre-configured framework sequences that produce structured, shareable reports. Designed for stakeholders who will never type a slash command.</p>
+    </div>
+
+    <div class="router-card" style="border-color: var(--accent); margin-bottom: 2.5rem;">
+      <h3 style="font-size: 1.3rem;">Generate any report</h3>
+      <p>Provide a document, situation, or proposal. The report type is inferred automatically, or specify it explicitly.</p>
+      <span class="router-cmd">/report</span>
+    </div>
+
+    <div class="sequences-grid">
+      <div class="seq-card">
+        <h4>Policy Analysis</h4>
+        <p>Evaluate institutional guidance, policy documents, or committee papers. Audits for bias, checks whether it designs for learning, and tests whether its claims are falsifiable.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/kahneman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/laurillard</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/popper</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.75rem;"><code style="font-size: 0.75rem; background: var(--code-bg); color: var(--code-text); padding: 0.1rem 0.4rem; border-radius: 0.2rem;">/report --type policy</code></p>
+      </div>
+      <div class="seq-card">
+        <h4>Strategy Evaluation</h4>
+        <p>Test whether a strategy document contains genuine strategy or aspirational word salad. Scans for bad strategy hallmarks, builds the kernel, and checks choice coherence.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/rumelt</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/martin</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.75rem;"><code style="font-size: 0.75rem; background: var(--code-bg); color: var(--code-text); padding: 0.1rem 0.4rem; border-radius: 0.2rem;">/report --type strategy</code></p>
+      </div>
+      <div class="seq-card">
+        <h4>Course Design Review</h4>
+        <p>Review a course or programme from student demand through curriculum alignment to learning activity quality. For periodic reviews, validation events, or redesigns.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/jobs-to-be-done</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/backward-design</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/laurillard</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.75rem;"><code style="font-size: 0.75rem; background: var(--code-bg); color: var(--code-text); padding: 0.1rem 0.4rem; border-radius: 0.2rem;">/report --type course</code></p>
+      </div>
+      <div class="seq-card">
+        <h4>Technology Assessment</h4>
+        <p>Evaluate whether to adopt a learning technology, AI tool, or platform. Checks decision biases, maps learning support, and tests vendor claims.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/kahneman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/laurillard</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/popper</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.75rem;"><code style="font-size: 0.75rem; background: var(--code-bg); color: var(--code-text); padding: 0.1rem 0.4rem; border-radius: 0.2rem;">/report --type technology</code></p>
+      </div>
+      <div class="seq-card">
+        <h4>Decision Brief</h4>
+        <p>For high-stakes, hard-to-reverse decisions: hiring, partnerships, investment, restructuring, programme closure. Produces a committee-ready document.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/munger</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/kahneman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/klein</span>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.75rem;"><code style="font-size: 0.75rem; background: var(--code-bg); color: var(--code-text); padding: 0.1rem 0.4rem; border-radius: 0.2rem;">/report --type decision</code></p>
+      </div>
+      <div class="seq-card">
+        <h4>Output format</h4>
+        <p>Every report follows the same structure: executive summary, framework findings with evidence, and specific actionable recommendations. Exportable to .docx for committees.</p>
+        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
+          <strong style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light);">Typical length</strong><br>
+          2–3 pages · 1,000–1,500 words · Readable by anyone
         </div>
       </div>
     </div>

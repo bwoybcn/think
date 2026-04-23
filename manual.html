@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think — Structured Thinking Skills for Claude Code</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --text: #1c1917;
+    --text-muted: #57534e;
+    --text-light: #a8a29e;
+    --border: #e7e5e4;
+    --card-bg: #ffffff;
+    --hero-bg: #1c1917;
+    --hero-text: #fafaf9;
+    --accent: #b45309;
+    --understand: #0d9488;
+    --judge: #b45309;
+    --strategise: #7c3aed;
+    --design: #059669;
+    --test: #dc2626;
+    --communicate: #4f46e5;
+    --code-bg: #292524;
+    --code-text: #e7e5e4;
+    --nav-bg: rgba(28,25,23,0.95);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+  h1, h2, h3, h4, h5, h6, nav, .nav-link, .tag, .trigger, .install-code, .mode-label, .meta {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--nav-bg); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 3.2rem;
+  }
+  .nav-brand { color: #fff; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-link {
+    color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.78rem;
+    font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--hero-bg); color: var(--hero-text);
+    padding: 7rem 2rem 4rem; text-align: center;
+  }
+  .hero h1 { font-size: 3.2rem; font-weight: 300; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+  .hero h1 strong { font-weight: 700; }
+  .hero .subtitle {
+    font-size: 1.15rem; color: rgba(250,250,249,0.6); max-width: 42rem;
+    margin: 0 auto 2.5rem; line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 2.4rem; font-weight: 700; display: block; line-height: 1.2; }
+  .hero-stat .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(250,250,249,0.4); }
+
+  /* SECTIONS */
+  .container { max-width: 72rem; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 4rem 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-header h2 { font-size: 2rem; font-weight: 300; margin-bottom: 0.5rem; }
+  .section-header p { color: var(--text-muted); max-width: 36rem; margin: 0 auto; }
+
+  /* MODE SECTIONS */
+  .mode-header {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border);
+  }
+  .mode-dot {
+    width: 0.75rem; height: 0.75rem; border-radius: 50%; flex-shrink: 0;
+  }
+  .mode-header h3 { font-size: 1.4rem; font-weight: 600; }
+  .mode-header .mode-desc { color: var(--text-muted); font-size: 0.9rem; margin-left: auto; }
+
+  /* THINKER CARDS */
+  .thinker-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 0.75rem;
+    padding: 2rem; margin-bottom: 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    transition: box-shadow 0.2s;
+  }
+  .thinker-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .thinker-left { }
+  .thinker-right { }
+
+  .thinker-top {
+    display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem;
+  }
+  .avatar {
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.2rem; color: #fff; flex-shrink: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .thinker-name { font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+  .thinker-dates { font-size: 0.8rem; color: var(--text-light); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .thinker-command {
+    display: inline-block; font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.82rem; background: var(--code-bg); color: var(--code-text);
+    padding: 0.15rem 0.55rem; border-radius: 0.3rem; margin-top: 0.15rem;
+  }
+
+  .bio { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; line-height: 1.65; }
+  .bio .key-works { font-style: italic; }
+
+  h4.moves-title {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-light); margin-bottom: 0.75rem; font-weight: 600;
+  }
+  .moves-list { list-style: none; }
+  .moves-list li {
+    font-size: 0.88rem; padding: 0.35rem 0; display: flex; align-items: baseline; gap: 0.5rem;
+  }
+  .move-num {
+    font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.72rem;
+    color: var(--text-light); min-width: 1.2rem;
+  }
+
+  .triggers-section { margin-top: 1.25rem; }
+  .triggers-section h4 { margin-bottom: 0.5rem; }
+  .trigger-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .trigger {
+    font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 1rem;
+    background: rgba(0,0,0,0.04); color: var(--text-muted); border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .pairs-section { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .pairs-section h4 { margin-bottom: 0.5rem; }
+  .pair-text { font-size: 0.85rem; color: var(--text-muted); }
+  .pair-text code {
+    font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.78rem;
+    background: var(--code-bg); color: var(--code-text); padding: 0.1rem 0.4rem; border-radius: 0.2rem;
+  }
+
+  /* SEQUENCES */
+  .sequences-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .seq-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.5rem;
+  }
+  .seq-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .seq-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .seq-flow {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .seq-step {
+    font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.78rem;
+    background: var(--code-bg); color: var(--code-text); padding: 0.2rem 0.55rem; border-radius: 0.3rem;
+  }
+  .seq-arrow { color: var(--text-light); font-size: 0.9rem; }
+
+  /* INSTALL */
+  .install-section { background: var(--hero-bg); color: var(--hero-text); padding: 4rem 0; }
+  .install-section h2 { font-size: 2rem; font-weight: 300; text-align: center; margin-bottom: 0.5rem; }
+  .install-section .subtitle { text-align: center; color: rgba(250,250,249,0.5); margin-bottom: 2rem; }
+  .install-code {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.75rem; padding: 1.5rem 2rem; max-width: 40rem; margin: 0 auto;
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace; font-size: 0.85rem;
+    line-height: 2; color: rgba(250,250,249,0.8); overflow-x: auto;
+  }
+  .install-code .comment { color: rgba(250,250,249,0.3); }
+
+  /* ROUTER */
+  .router-card {
+    background: var(--card-bg); border: 2px solid var(--text); border-radius: 0.75rem;
+    padding: 2.5rem; text-align: center; margin-bottom: 3rem;
+  }
+  .router-card h3 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .router-card p { color: var(--text-muted); max-width: 32rem; margin: 0 auto 1rem; }
+  .router-cmd {
+    display: inline-block; font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 1.4rem; background: var(--code-bg); color: var(--code-text);
+    padding: 0.4rem 1.2rem; border-radius: 0.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 3rem 2rem; color: var(--text-light);
+    font-size: 0.82rem; border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--text-muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .thinker-card { grid-template-columns: 1fr; }
+    .sequences-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Think</span>
+  <div class="nav-links">
+    <a class="nav-link" href="#understand">Understand</a>
+    <a class="nav-link" href="#judge">Judge</a>
+    <a class="nav-link" href="#strategise">Strategise</a>
+    <a class="nav-link" href="#design">Design</a>
+    <a class="nav-link" href="#test">Test</a>
+    <a class="nav-link" href="#communicate">Communicate</a>
+    <a class="nav-link" href="#install">Install</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1><strong>Think</strong></h1>
+  <p class="subtitle">
+    Structured thinking skills for Claude Code. Fifteen frameworks modelled on the world's sharpest thinkers — each one a thinking partner you can invoke by name.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">15</span><span class="label">Skills</span></div>
+    <div class="hero-stat"><span class="num">6</span><span class="label">Thinking Modes</span></div>
+    <div class="hero-stat"><span class="num">14</span><span class="label">Thinkers</span></div>
+  </div>
+</section>
+
+<!-- ROUTER -->
+<section>
+  <div class="container">
+    <div class="router-card">
+      <h3>Start here</h3>
+      <p>Don't know which framework to use? Describe your situation and the router will recommend the right one — or chain several together.</p>
+      <span class="router-cmd">/think</span>
+    </div>
+  </div>
+</section>
+
+<!-- UNDERSTAND -->
+<section id="understand">
+  <div class="container">
+    <div class="mode-header">
+      <span class="mode-dot" style="background: var(--understand);"></span>
+      <h3>Understand</h3>
+      <span class="mode-desc">"I need to get my head around something"</span>
+    </div>
+
+    <!-- FEYNMAN -->
+    <div class="thinker-card" id="feynman">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--understand);"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Richard_Feynman_Los_Alamos_ID_badge_%28cropped%29.jpg" alt="Richard Feynman"></div>
+          <div>
+            <div class="thinker-name">Richard Feynman</div>
+            <div class="thinker-dates">1918 – 1988</div>
+            <span class="thinker-command">/feynman</span>
+          </div>
+        </div>
+        <p class="bio">
+          Nobel laureate in Physics. Legendary teacher, bongo player, and safe-cracker who believed that if you couldn't explain something simply, you didn't understand it. His intellectual autobiography <span class="key-works">"Surely You're Joking, Mr. Feynman!"</span> revealed a mind that treated play and rigour as the same thing.
+        </p>
+        <p class="bio">
+          The skill operationalises ten meta-cognitive strategies from Feynman's practice into a seven-step procedure: Orient, Define, Decompose, Explain, Challenge, Reframe, Synthesize. Two modes — Quick for well-formed ideas, Deep for tangled ones.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> Explain it simply — where the explanation breaks, understanding is missing</li>
+          <li><span class="move-num">2.</span> Strip to first principles — separate verified from inherited assumptions</li>
+          <li><span class="move-num">3.</span> Creation test — could you build this from scratch without reference?</li>
+          <li><span class="move-num">4.</span> Multiple representations — three genuinely different framings</li>
+          <li><span class="move-num">5.</span> Self-deception check — "you must not fool yourself"</li>
+          <li><span class="move-num">6.</span> 12 Favourite Problems — test every insight against open questions</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">think through</span>
+            <span class="trigger">help me understand</span>
+            <span class="trigger">what am I missing</span>
+            <span class="trigger">stress test this</span>
+            <span class="trigger">play devil's advocate</span>
+            <span class="trigger">I'm stuck on</span>
+            <span class="trigger">poke holes in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POLYA -->
+    <div class="thinker-card" id="polya">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--understand);"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/ETH-BIB-Polya%2C_Georg_%281887-1985%29-Portrait-Portr_13887-19-AL.tif/lossy-page1-400px-ETH-BIB-Polya%2C_Georg_%281887-1985%29-Portrait-Portr_13887-19-AL.tif.jpg" alt="George Pólya"></div>
+          <div>
+            <div class="thinker-name">George Pólya</div>
+            <div class="thinker-dates">1887 – 1985</div>
+            <span class="thinker-command">/polya</span>
+          </div>
+        </div>
+        <p class="bio">
+          Hungarian-American mathematician who spent decades studying how people actually solve problems. His <span class="key-works">How to Solve It</span> (1945) distilled problem-solving into four recursive phases driven by generative questions — a method so universal it has been applied from mathematics to engineering to military strategy.
+        </p>
+        <p class="bio">
+          The skill is deliberately compact. The power is in the questions, not the procedure. Four phases (Understand, Plan, Execute, Look Back), each with specific heuristic questions that prompt productive thinking rather than prescribe steps.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">The Four Phases</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Understand</strong> — What is the unknown? The data? The condition?</li>
+          <li><span class="move-num">2.</span> <strong>Plan</strong> — Have you seen it before? Can you solve a simpler version? Work backward?</li>
+          <li><span class="move-num">3.</span> <strong>Execute</strong> — Can you see clearly that each step is correct?</li>
+          <li><span class="move-num">4.</span> <strong>Look Back</strong> — Can you derive the result differently? Use it for other problems?</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">how do I solve this</span>
+            <span class="trigger">what is the unknown</span>
+            <span class="trigger">have I seen this before</span>
+            <span class="trigger">try a simpler case</span>
+            <span class="trigger">work backward</span>
+            <span class="trigger">look back at the solution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JUDGE -->
+<section id="judge">
+  <div class="container">
+    <div class="mode-header">
+      <span class="mode-dot" style="background: var(--judge);"></span>
+      <h3>Judge</h3>
+      <span class="mode-desc">"I need to make a decision or avoid a mistake"</span>
+    </div>
+
+    <!-- MUNGER -->
+    <div class="thinker-card" id="munger">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--judge);"><img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Charlie_Munger_%28cropped%29.jpg" alt="Charlie Munger"></div>
+          <div>
+            <div class="thinker-name">Charlie Munger</div>
+            <div class="thinker-dates">1924 – 2023</div>
+            <span class="thinker-command">/munger</span>
+          </div>
+        </div>
+        <p class="bio">
+          Warren Buffett's partner at Berkshire Hathaway and the architect of "worldly wisdom" — a cross-disciplinary lattice of mental models drawn from physics, biology, psychology, economics, and engineering. His speech <span class="key-works">"The Psychology of Human Misjudgment"</span> catalogued 25 cognitive tendencies that systematically distort human reasoning.
+        </p>
+        <p class="bio">
+          The skill is a judgement engine: invert the problem, check your circle of competence, scan through multiple mental models, run two-track analysis (rational + psychological), check for lollapalooza effects, and demand a margin of safety.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Invert</strong> — "Tell me where I'm going to die, so I won't go there"</li>
+          <li><span class="move-num">2.</span> <strong>Circle</strong> — Check competence boundaries honestly</li>
+          <li><span class="move-num">3.</span> <strong>Latticework</strong> — Multi-model scan (incentives, second-order, base rates)</li>
+          <li><span class="move-num">4.</span> <strong>Two-Track</strong> — Rational analysis + psychological bias scan</li>
+          <li><span class="move-num">5.</span> <strong>Lollapalooza</strong> — Red alert when 3+ biases converge</li>
+          <li><span class="move-num">6.</span> <strong>Margin</strong> — If you're wrong by 30%, does it still work?</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">invert this</span>
+            <span class="trigger">mental models</span>
+            <span class="trigger">what would Munger say</span>
+            <span class="trigger">am I being stupid</span>
+            <span class="trigger">lollapalooza</span>
+            <span class="trigger">circle of competence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KAHNEMAN -->
+    <div class="thinker-card" id="kahneman">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--judge);"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Daniel_Kahneman_%283283955327%29_%28cropped%29.jpg/400px-Daniel_Kahneman_%283283955327%29_%28cropped%29.jpg" alt="Daniel Kahneman"></div>
+          <div>
+            <div class="thinker-name">Daniel Kahneman</div>
+            <div class="thinker-dates">1934 – 2024</div>
+            <span class="thinker-command">/kahneman</span>
+          </div>
+        </div>
+        <p class="bio">
+          Nobel laureate in Economics (despite being a psychologist). With Amos Tversky, he founded the heuristics and biases programme that revolutionised our understanding of human judgement. <span class="key-works">Thinking, Fast and Slow</span> (2011) introduced System 1/System 2 to the world. <span class="key-works">Noise</span> (2021) revealed that variability in judgement is as damaging as bias.
+        </p>
+        <p class="bio">
+          The skill is a systematic bias audit: detect which cognitive system is driving, scan for active biases, apply reference-class forecasting, check for framing effects and noise, and prescribe structural countermeasures.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Detect</strong> — System 1 or System 2? Fast confidence or slow reasoning?</li>
+          <li><span class="move-num">2.</span> <strong>Scan</strong> — Anchoring, availability, substitution, WYSIATI, overconfidence</li>
+          <li><span class="move-num">3.</span> <strong>Outside View</strong> — Reference-class forecasting vs. planning fallacy</li>
+          <li><span class="move-num">4.</span> <strong>Frame Check</strong> — Would your preference reverse if reframed?</li>
+          <li><span class="move-num">5.</span> <strong>Noise Check</strong> — Would a different judge, or you on a different day, decide differently?</li>
+          <li><span class="move-num">6.</span> <strong>Counter</strong> — Structural fixes, not just awareness</li>
+        </ul>
+        <div class="pairs-section">
+          <h4 class="moves-title">Designed Pair</h4>
+          <p class="pair-text">Counterpart to <code>/klein</code>. Kahneman asks <em>"where is my intuition failing?"</em> — Klein asks <em>"what is my expertise telling me?"</em> The expertise audit bridges them.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KLEIN -->
+    <div class="thinker-card" id="klein">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--judge);">GK</div>
+          <div>
+            <div class="thinker-name">Gary Klein</div>
+            <div class="thinker-dates">b. 1944</div>
+            <span class="thinker-command">/klein</span>
+          </div>
+        </div>
+        <p class="bio">
+          Pioneer of Naturalistic Decision Making — the study of how experts actually decide under pressure, as opposed to how rational models say they should. His fieldwork with firefighters, ICU nurses, and military commanders revealed that experienced practitioners don't compare options — they recognise situations and simulate actions. Author of <span class="key-works">Sources of Power</span> (1998) and inventor of the premortem.
+        </p>
+        <p class="bio">
+          The skill applies the Recognition-Primed Decision model: read the situation, mentally simulate one action, detect anomalies, run premortems, and validate whether expert intuition is trustworthy in this domain.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Read</strong> — Situation assessment: what type of situation is this?</li>
+          <li><span class="move-num">2.</span> <strong>Simulate</strong> — Run the action forward mentally. Where does it break?</li>
+          <li><span class="move-num">3.</span> <strong>Anomaly</strong> — What doesn't fit? Don't explain it away — investigate</li>
+          <li><span class="move-num">4.</span> <strong>Premortem</strong> — Imagine definitive failure. Why did it happen?</li>
+          <li><span class="move-num">5.</span> <strong>Audit</strong> — Is this a domain where intuition is valid?</li>
+          <li><span class="move-num">6.</span> <strong>Insight</strong> — Triple Path: contradiction, connection, creative desperation</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">trust my gut here</span>
+            <span class="trigger">run a premortem</span>
+            <span class="trigger">what doesn't fit</span>
+            <span class="trigger">is my intuition valid</span>
+            <span class="trigger">mental simulation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGISE -->
+<section id="strategise">
+  <div class="container">
+    <div class="mode-header">
+      <span class="mode-dot" style="background: var(--strategise);"></span>
+      <h3>Strategise</h3>
+      <span class="mode-desc">"I need to set direction or diagnose why things aren't working"</span>
+    </div>
+
+    <!-- RUMELT -->
+    <div class="thinker-card" id="rumelt">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--strategise);"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Richard_Rumelt_2011.jpg/400px-Richard_Rumelt_2011.jpg" alt="Richard Rumelt"></div>
+          <div>
+            <div class="thinker-name">Richard Rumelt</div>
+            <div class="thinker-dates">b. 1942</div>
+            <span class="thinker-command">/rumelt</span>
+          </div>
+        </div>
+        <p class="bio">
+          UCLA Anderson professor and one of the most influential strategy thinkers alive. <span class="key-works">Good Strategy Bad Strategy</span> (2011) drew a devastating line between genuine strategy and the aspirational word salad that passes for it in most organisations. <span class="key-works">The Crux</span> (2022) deepened the diagnostic: find the one challenge that is both critical and addressable.
+        </p>
+        <p class="bio">
+          The skill detects bad strategy (fluff, goals-as-strategy, dog's-dinner objectives), then builds the kernel of good strategy: diagnosis, guiding policy, coherent actions.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Detect</strong> — Scan for the four hallmarks of bad strategy</li>
+          <li><span class="move-num">2.</span> <strong>Diagnose</strong> — "What is going on here?" Name the real challenge</li>
+          <li><span class="move-num">3.</span> <strong>Crux</strong> — The one challenge that is critical AND addressable</li>
+          <li><span class="move-num">4.</span> <strong>Guide</strong> — Set an approach (not a goal, not a vision)</li>
+          <li><span class="move-num">5.</span> <strong>Cohere</strong> — Coordinated, mutually reinforcing actions</li>
+          <li><span class="move-num">6.</span> <strong>Assemble</strong> — The kernel: diagnosis + policy + actions</li>
+        </ul>
+        <div class="pairs-section">
+          <h4 class="moves-title">Designed Pair</h4>
+          <p class="pair-text">Use <code>/rumelt</code> first to diagnose the challenge and find the crux. Then <code>/martin</code> to structure the strategic choices that respond to it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARTIN -->
+    <div class="thinker-card" id="martin">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--strategise);"><img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Roger_Martin_World_Economic_Forum_2013.jpg" alt="Roger Martin"></div>
+          <div>
+            <div class="thinker-name">Roger Martin</div>
+            <div class="thinker-dates">b. 1956</div>
+            <span class="thinker-command">/martin</span>
+          </div>
+        </div>
+        <p class="bio">
+          Former Dean of the Rotman School of Management and advisor to P&amp;G under A.G. Lafley. Developed integrative thinking — the discipline of holding opposing models to produce a creative resolution — and the strategic choice cascade from <span class="key-works">Playing to Win</span> (2013). His signature move, <em>"What Would Have To Be True,"</em> converts debate into testable conditions.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Frame</strong> — Articulate two opposing models at full strength</li>
+          <li><span class="move-num">2.</span> <strong>Pro-Pro</strong> — Only advantages of each model. No cons allowed</li>
+          <li><span class="move-num">3.</span> <strong>Examine</strong> — Four lenses: salience, causality, architecture, resolution</li>
+          <li><span class="move-num">4.</span> <strong>WWHTBT</strong> — What conditions would make each option right?</li>
+          <li><span class="move-num">5.</span> <strong>Cascade</strong> — Aspiration → Where → How → Capabilities → Systems</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">either/or</span>
+            <span class="trigger">false dichotomy</span>
+            <span class="trigger">where to play</span>
+            <span class="trigger">how to win</span>
+            <span class="trigger">what would have to be true</span>
+            <span class="trigger">pro-pro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEADOWS -->
+    <div class="thinker-card" id="meadows">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--strategise);">DM</div>
+          <div>
+            <div class="thinker-name">Donella Meadows</div>
+            <div class="thinker-dates">1941 – 2001</div>
+            <span class="thinker-command">/systems-thinking</span>
+          </div>
+        </div>
+        <p class="bio">
+          Environmental scientist, systems dynamics pioneer, and lead author of <span class="key-works">The Limits to Growth</span> (1972). Her posthumous <span class="key-works">Thinking in Systems</span> (2008) and the essay "Leverage Points: Places to Intervene in a System" (1999) gave practitioners a vocabulary for understanding why isolated fixes fail and where real leverage lives.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Discover</strong> — Map stocks (visible and invisible), actors, goal conflicts</li>
+          <li><span class="move-num">2.</span> <strong>Map</strong> — Trace flows, feedback loops (B and R), delays</li>
+          <li><span class="move-num">3.</span> <strong>Detect Traps</strong> — Match against seven system archetypes</li>
+          <li><span class="move-num">4.</span> <strong>Leverage</strong> — Rank interventions using the 12-point hierarchy</li>
+          <li><span class="move-num">5.</span> <strong>Act</strong> — Phased plan with leading indicators and delay awareness</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">map this system</span>
+            <span class="trigger">feedback loops</span>
+            <span class="trigger">leverage points</span>
+            <span class="trigger">why does this keep happening</span>
+            <span class="trigger">vicious cycle</span>
+            <span class="trigger">unintended consequences</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section id="design">
+  <div class="container">
+    <div class="mode-header">
+      <span class="mode-dot" style="background: var(--design);"></span>
+      <h3>Design</h3>
+      <span class="mode-desc">"I need to build something for users or learners"</span>
+    </div>
+
+    <!-- WIGGINS & MCTIGHE -->
+    <div class="thinker-card" id="backward-design">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--design);">WM</div>
+          <div>
+            <div class="thinker-name">Wiggins &amp; McTighe</div>
+            <div class="thinker-dates">Grant Wiggins 1950–2015 · Jay McTighe b. 1950</div>
+            <span class="thinker-command">/backward-design</span>
+          </div>
+        </div>
+        <p class="bio">
+          Created Understanding by Design (UbD), the most widely adopted curriculum design framework in education. <span class="key-works">Understanding by Design</span> (1998/2005) established the principle of backward design: start from desired understandings, determine assessment evidence, then plan learning experiences. Their "twin sins" — activity-oriented and coverage-oriented design — diagnose why most teaching fails to produce understanding.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">The Three Stages</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Stage 1</strong> — Desired Results: transfer goals, enduring understandings, essential questions</li>
+          <li><span class="move-num">2.</span> <strong>Stage 2</strong> — Assessment Evidence: GRASPS performance tasks before instruction</li>
+          <li><span class="move-num">3.</span> <strong>Stage 3</strong> — Learning Plan: WHERETO checklist for learning experiences</li>
+          <li><span class="move-num">4.</span> <strong>Align</strong> — Verify coherence across all three stages</li>
+        </ul>
+        <div class="pairs-section">
+          <h4 class="moves-title">Designed Pair</h4>
+          <p class="pair-text"><code>/backward-design</code> establishes WHAT to teach and HOW to assess. Then <code>/laurillard</code> evaluates WHETHER the learning activities actually produce understanding.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAURILLARD -->
+    <div class="thinker-card" id="laurillard">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--design);">DL</div>
+          <div>
+            <div class="thinker-name">Diana Laurillard</div>
+            <div class="thinker-dates">b. 1943</div>
+            <span class="thinker-command">/laurillard</span>
+          </div>
+        </div>
+        <p class="bio">
+          Professor of Learning with Digital Technologies at UCL Knowledge Lab. Her Conversational Framework, first presented in <span class="key-works">Rethinking University Teaching</span> (1993/2002) and matured in <span class="key-works">Teaching as a Design Science</span> (2012), provides the definitive analytical lens for evaluating whether a learning technology or activity actually supports learning — or just delivers content.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">The Six Learning Types</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">A</span> <strong>Acquisition</strong> — Reading, watching, listening (necessary but insufficient)</li>
+          <li><span class="move-num">I</span> <strong>Inquiry</strong> — Investigating, researching, exploring</li>
+          <li><span class="move-num">D</span> <strong>Discussion</strong> — Articulating, debating, questioning</li>
+          <li><span class="move-num">P</span> <strong>Practice</strong> — Applying skills with iterative feedback</li>
+          <li><span class="move-num">C</span> <strong>Collaboration</strong> — Co-constructing with peers</li>
+          <li><span class="move-num">P</span> <strong>Production</strong> — Creating artefacts that demonstrate understanding</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">is this just acquisition</span>
+            <span class="trigger">learning types</span>
+            <span class="trigger">does this technology support learning</span>
+            <span class="trigger">audit this course</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHRISTENSEN -->
+    <div class="thinker-card" id="jtbd">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--design);"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Clayton_Christensen_World_Economic_Forum_2013.jpg/400px-Clayton_Christensen_World_Economic_Forum_2013.jpg" alt="Clayton Christensen"></div>
+          <div>
+            <div class="thinker-name">Clayton Christensen</div>
+            <div class="thinker-dates">1952 – 2020</div>
+            <span class="thinker-command">/jobs-to-be-done</span>
+          </div>
+        </div>
+        <p class="bio">
+          Harvard Business School professor and author of <span class="key-works">The Innovator's Dilemma</span>. His Jobs-to-be-Done framework, fully articulated in <span class="key-works">Competing Against Luck</span> (2016), shifts the unit of analysis from customer demographics to the progress people are trying to make. The milkshake case study — discovering that commuters "hired" milkshakes to make boring drives interesting — is the canonical example.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Struggle</strong> — Find the triggering moment of friction</li>
+          <li><span class="move-num">2.</span> <strong>Frame</strong> — "When I [situation], I want to [motivation], so I can [outcome]"</li>
+          <li><span class="move-num">3.</span> <strong>Dimensions</strong> — Functional, emotional, and social (often dominant)</li>
+          <li><span class="move-num">4.</span> <strong>Forces</strong> — Push + Pull vs Anxiety + Inertia</li>
+          <li><span class="move-num">5.</span> <strong>Compete</strong> — Real competition is whatever they hire now</li>
+          <li><span class="move-num">6.</span> <strong>Design</strong> — Must-haves, anxiety reducers, inertia breakers</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">what job does this do</span>
+            <span class="trigger">struggling moment</span>
+            <span class="trigger">forces of progress</span>
+            <span class="trigger">hiring and firing</span>
+            <span class="trigger">non-consumption</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALEXANDER -->
+    <div class="thinker-card" id="alexander">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--design);"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/ChristopherAlexander2012_cropped.jpg/400px-ChristopherAlexander2012_cropped.jpg" alt="Christopher Alexander"></div>
+          <div>
+            <div class="thinker-name">Christopher Alexander</div>
+            <div class="thinker-dates">1936 – 2022</div>
+            <span class="thinker-command">/alexander-patterns</span>
+          </div>
+        </div>
+        <p class="bio">
+          Architect, mathematician, and philosopher who invented pattern languages — networks of problem-context-solution triples that compose from large to small to generate coherent designs. <span class="key-works">A Pattern Language</span> (1977) contains 253 patterns for human-scale building. His ideas were adopted by the software engineering community (Gang of Four, wikis) and have been applied to pedagogy, organisational design, and social systems.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Mine</strong> — Identify recurring problems in a domain</li>
+          <li><span class="move-num">2.</span> <strong>Force</strong> — Map the competing tensions that make it hard</li>
+          <li><span class="move-num">3.</span> <strong>Resolve</strong> — Write pattern in Alexandrian form (Therefore: ...)</li>
+          <li><span class="move-num">4.</span> <strong>Compose</strong> — Connect patterns into a language (large → small)</li>
+          <li><span class="move-num">5.</span> <strong>Generate</strong> — Traverse the language to unfold a design</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">pattern language</span>
+            <span class="trigger">what are the forces</span>
+            <span class="trigger">design vocabulary</span>
+            <span class="trigger">generative sequence</span>
+            <span class="trigger">recurring design problem</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="test">
+  <div class="container">
+    <div class="mode-header">
+      <span class="mode-dot" style="background: var(--test);"></span>
+      <h3>Test</h3>
+      <span class="mode-desc">"I need to evaluate whether a claim holds up"</span>
+    </div>
+
+    <!-- POPPER -->
+    <div class="thinker-card" id="popper">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--test);"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Karl_Popper.jpg/400px-Karl_Popper.jpg" alt="Karl Popper"></div>
+          <div>
+            <div class="thinker-name">Karl Popper</div>
+            <div class="thinker-dates">1902 – 1994</div>
+            <span class="thinker-command">/popper</span>
+          </div>
+        </div>
+        <p class="bio">
+          Austrian-British philosopher of science who established falsifiability as the demarcation criterion for empirical claims. <span class="key-works">The Logic of Scientific Discovery</span> (1934) and <span class="key-works">Conjectures and Refutations</span> (1963) argued that progress comes not from confirming theories but from failing to refute them through severe tests. His political philosophy in <span class="key-works">The Open Society and Its Enemies</span> (1945) extended the same principle: institutions should be designed for error correction.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">Key Moves</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>State</strong> — Name the problem (inquiry starts with problems, not data)</li>
+          <li><span class="move-num">2.</span> <strong>Conjecture</strong> — Form a bold, specific, risky claim</li>
+          <li><span class="move-num">3.</span> <strong>Demarcate</strong> — Is this falsifiable? What would refute it?</li>
+          <li><span class="move-num">4.</span> <strong>Test</strong> — Design a severe test (high probability of catching errors)</li>
+          <li><span class="move-num">5.</span> <strong>Eliminate</strong> — What specifically failed? Avoid ad hoc saves</li>
+          <li><span class="move-num">6.</span> <strong>Iterate</strong> — Every answer raises a new, deeper question</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">is this testable</span>
+            <span class="trigger">what would refute this</span>
+            <span class="trigger">falsifiable</span>
+            <span class="trigger">severe test</span>
+            <span class="trigger">bold conjecture</span>
+            <span class="trigger">what would prove this wrong</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNICATE -->
+<section id="communicate">
+  <div class="container">
+    <div class="mode-header">
+      <span class="mode-dot" style="background: var(--communicate);"></span>
+      <h3>Communicate</h3>
+      <span class="mode-desc">"I need to make my writing clear"</span>
+    </div>
+
+    <!-- WILLIAMS -->
+    <div class="thinker-card" id="williams">
+      <div class="thinker-left">
+        <div class="thinker-top">
+          <div class="avatar" style="background: var(--communicate);">JW</div>
+          <div>
+            <div class="thinker-name">Joseph Williams</div>
+            <div class="thinker-dates">1933 – 2008</div>
+            <span class="thinker-command">/williams-style</span>
+          </div>
+        </div>
+        <p class="bio">
+          University of Chicago linguist whose <span class="key-works">Style: Lessons in Clarity and Grace</span> (now in its 13th edition, with Joseph Bizup) transformed how writing is taught in universities, law schools, and professional programmes worldwide. His core insight: unclear prose almost always has the same structural signature — real characters displaced from subject position and real actions buried in nominalisations.
+        </p>
+      </div>
+      <div class="thinker-right">
+        <h4 class="moves-title">The Seven Diagnostics</h4>
+        <ul class="moves-list">
+          <li><span class="move-num">1.</span> <strong>Characters &amp; Actions</strong> — Are real agents the subjects? Are real actions verbs?</li>
+          <li><span class="move-num">2.</span> <strong>Nominalisations</strong> — Are verbs trapped in abstract nouns?</li>
+          <li><span class="move-num">3.</span> <strong>Given/New</strong> — Old information first, new information last</li>
+          <li><span class="move-num">4.</span> <strong>Stress Position</strong> — Most important info at the end of the sentence</li>
+          <li><span class="move-num">5.</span> <strong>Cohesion</strong> — Sentence-to-sentence flow via given/new chains</li>
+          <li><span class="move-num">6.</span> <strong>Coherence</strong> — Topic strings: subjects form a consistent theme</li>
+          <li><span class="move-num">7.</span> <strong>Concision</strong> — Cut empty words, redundancy, excess hedging</li>
+        </ul>
+        <div class="triggers-section">
+          <h4 class="moves-title">Trigger Phrases</h4>
+          <div class="trigger-list">
+            <span class="trigger">edit this for clarity</span>
+            <span class="trigger">why does this sound academic</span>
+            <span class="trigger">characters and actions</span>
+            <span class="trigger">nominalization</span>
+            <span class="trigger">given and new</span>
+            <span class="trigger">make this clearer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEQUENCES -->
+<section id="sequences">
+  <div class="container">
+    <div class="section-header">
+      <h2>Recommended Sequences</h2>
+      <p>Some problems span multiple thinking modes. These sequences chain skills in productive order.</p>
+    </div>
+    <div class="sequences-grid">
+      <div class="seq-card">
+        <h4>Evaluate &amp; fix strategy</h4>
+        <p>Diagnose the challenge, then structure the choices, then map the system if needed.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/rumelt</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/martin</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/systems-thinking</span>
+        </div>
+      </div>
+      <div class="seq-card">
+        <h4>Design a new course</h4>
+        <p>Understand the job, design for understanding, evaluate the learning activities.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/jobs-to-be-done</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/backward-design</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/laurillard</span>
+        </div>
+      </div>
+      <div class="seq-card">
+        <h4>Adopt a technology</h4>
+        <p>Check your biases about the decision, evaluate if it supports learning, test the vendor claims.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/kahneman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/laurillard</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/popper</span>
+        </div>
+      </div>
+      <div class="seq-card">
+        <h4>Stress-test a proposal</h4>
+        <p>Understand it deeply, test the claims, then invert to find how it could fail.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/feynman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/popper</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/munger</span>
+        </div>
+      </div>
+      <div class="seq-card">
+        <h4>High-stakes decision</h4>
+        <p>Audit for bias, run a premortem, then check margin of safety.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/kahneman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/klein</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/munger</span>
+        </div>
+      </div>
+      <div class="seq-card">
+        <h4>Write clearly about complexity</h4>
+        <p>Understand the topic first, then edit the draft for clarity.</p>
+        <div class="seq-flow">
+          <span class="seq-step">/feynman</span><span class="seq-arrow">→</span>
+          <span class="seq-step">/williams-style</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="install-section" id="install">
+  <div class="container">
+    <h2>Installation</h2>
+    <p class="subtitle">Three commands. No dependencies beyond Claude Code.</p>
+    <div class="install-code">
+      <span class="comment"># Clone the repo</span><br>
+      git clone https://github.com/bwoybcn/think.git ~/.claude/skills-think<br><br>
+      <span class="comment"># Install all skills</span><br>
+      cd ~/.claude/skills-think && bash install.sh<br><br>
+      <span class="comment"># Verify — type in Claude Code:</span><br>
+      /think
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>
+      <strong>Think</strong> — Structured Thinking Skills for Claude Code<br>
+      <a href="https://github.com/bwoybcn/think">github.com/bwoybcn/think</a> · MIT License<br>
+      Built with Claude Code
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
